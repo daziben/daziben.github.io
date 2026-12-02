@@ -84,7 +84,7 @@ npx -y tailwindcss@3.4.17 -i src/input.css -o assets/css/tailwind.css --watch
    > 注意：是把这个目录的内容放到仓库根目录，不要把 `dingzi-tech` 这层文件夹也推进去，否则访问路径会变成 `/dingzi-tech/`。
 2. 仓库 → **Settings** → **Pages** → Source 选 `Deploy from a branch`，Branch 选 `main` / `root`，保存。
 3. 约 1 分钟后访问 `https://<你的账号>.github.io/dingzi-website/`。
-4. 绑定自有域名：Settings → Pages → Custom domain 填 `daziben.com`，再到域名服务商添加 CNAME 记录（GitHub 会给出目标地址）。
+4. 绑定自有域名：Settings → Pages → Custom domain 填 `www.daziben.com`，再到域名服务商添加 CNAME 记录（GitHub 会给出目标地址）。
 
 ## 五、部署到 Cloudflare Pages（推荐用于国内访问）
 
@@ -97,9 +97,9 @@ npx -y tailwindcss@3.4.17 -i src/input.css -o assets/css/tailwind.css --watch
 
 | 位置 | 当前占位 | 需要替换为 |
 | --- | --- | --- |
-| 全部 HTML 的 `<link rel="canonical">`、`og:url` | `https://daziben.com/...` | 真实域名（如 GitHub Pages 地址或自有域名） |
-| `sitemap.xml` 中的 `<loc>` | `https://daziben.com/...` | 真实域名 |
-| `robots.txt` 中的 `Sitemap:` | `https://daziben.com/sitemap.xml` | 真实域名 |
+| 全部 HTML 的 `<link rel="canonical">`、`og:url` | `https://www.daziben.com/...` | 真实域名（如 GitHub Pages 地址或自有域名） |
+| `sitemap.xml` 中的 `<loc>` | `https://www.daziben.com/...` | 真实域名 |
+| `robots.txt` 中的 `Sitemap:` | `https://www.daziben.com/sitemap.xml` | 真实域名 |
 | `contact.html` 表单 `action` | `https://formspree.io/f/YOUR_FORMSPREE_ID` | 在 [formspree.io](https://formspree.io) 注册后得到的表单 ID |
 | `assets/images/` 中的示意图 SVG | 抽象示意图 | 真实项目照片 / 客户 Logo（替换后请保留关键词 `alt`） |
 | `cases.html` | 脱敏示意案例 | 真实案例（企业名称、成效数据） |

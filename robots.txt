@@ -5,4 +5,4 @@ Allow: /
 # 如需屏蔽临时目录，取消下一行注释：
 # Disallow: /tmp/
 
-Sitemap: https://daziben.com/sitemap.xml
+Sitemap: https://www.daziben.com/sitemap.xml
