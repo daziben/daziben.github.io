@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>沈阳AI部署_沈阳私有大模型·本地大模型部署 | 沈阳鼎资科技</title>
+<meta name="description" content="沈阳鼎资科技提供沈阳私有大模型部署、AI 智能体定制、MCP 工具接入与企业私有知识库搭建，支持 Mac M 系列与企业工作站本地推理，数据不出内网。商务咨询 15940105440。">
+<meta name="keywords" content="沈阳 AI 部署, 沈阳私有大模型, 本地大模型部署, 沈阳 AI 智能体, 企业私有知识库, MCP 智能体, 企业 AI 定制, AI 模型调度">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="沈阳鼎资科技有限公司">
+<meta name="theme-color" content="#0B1220">
+<link rel="canonical" href="https://www.dingzikeji.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="沈阳鼎资科技">
+<meta property="og:title" content="沈阳私有大模型部署与企业 AI 智能体定制 | 沈阳鼎资科技">
+<meta property="og:description" content="沈阳本地 AI 技术服务：私有大模型私有化部署、AI 智能体 Agent 定制、MCP 工具调用与 Skill 开发、多模型调度优化、企业私有知识库搭建。">
+<meta property="og:url" content="https://www.dingzikeji.com/">
+<meta property="og:image" content="https://www.dingzikeji.com/assets/images/og-share.svg">
+<meta property="og:locale" content="zh_CN">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="favicon.ico">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<link rel="stylesheet" href="assets/css/tailwind.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "沈阳鼎资科技有限公司",
+  "url": "https://www.dingzikeji.com/",
+  "image": "https://www.dingzikeji.com/assets/images/og-share.svg",
+  "description": "沈阳本地专业 AI 技术服务商：私有大模型私有化部署、AI 智能体 Agent 定制、MCP 协议工具调用与 Skill 定制、多模型调度优化、企业私有知识库搭建、AI 硬件适配优化、静态企业官网定制。",
+  "email": "9000233@qq.com",
+  "telephone": "+86-15940105440",
+  "priceRange": "¥¥",
+  "address": {
+    "@type": "PostalAddress",
+    "addressRegion": "辽宁省",
+    "addressLocality": "沈阳市"
+  },
+  "areaServed": ["沈阳市", "辽宁省", "东北地区"],
+  "knowsAbout": [
+    "沈阳私有大模型部署",
+    "AI 智能体定制开发",
+    "MCP 协议工具接入",
+    "多模型调度与推理加速",
+    "企业私有知识库搭建",
+    "Mac M 系列与工作站大模型优化",
+    "静态企业官网定制与 SEO 建站"
+  ]
+}
+</script>
+</head>
+<body>
+<a class="dz-skip" href="#main">跳到主要内容</a>
+
+<header class="sticky top-0 z-40 border-b border-ink-600/50 bg-ink-900/85 backdrop-blur supports-[backdrop-filter]:bg-ink-900/70">
+  <div class="dz-container flex h-16 items-center justify-between gap-4">
+    <a href="index.html" class="flex items-center gap-3" aria-label="沈阳鼎资科技 - 返回首页">
+      <img src="assets/images/logo-mark.svg" width="34" height="34" alt="沈阳鼎资科技 Logo 标识">
+      <span class="leading-tight">
+        <span class="block text-[0.95rem] font-semibold text-mist-100">沈阳鼎资科技</span>
+        <span class="hidden text-[0.7rem] text-mist-600 sm:block">私有大模型 · AI 智能体 · 企业智能化</span>
+      </span>
+    </a>
+    <nav aria-label="主导航" class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        <li><a class="dz-navlink" href="index.html" aria-current="page">首页</a></li>
+        <li><a class="dz-navlink" href="solutions.html">产品与解决方案</a></li>
+        <li><a class="dz-navlink" href="cases.html">客户案例</a></li>
+        <li><a class="dz-navlink" href="docs.html">技术文档与 FAQ</a></li>
+        <li><a class="dz-navlink" href="about.html">关于我们</a></li>
+        <li><a class="dz-navlink" href="contact.html">联系我们</a></li>
+      </ul>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a class="dz-btn-primary px-4 py-2 text-sm" href="contact.html">预约评估</a>
+      <button id="navToggle" type="button" class="dz-btn-ghost px-3 py-2 lg:hidden" aria-controls="mobileNav" aria-expanded="false" aria-label="展开导航菜单">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobileNav" class="hidden border-t border-ink-600/50 bg-ink-850 lg:hidden">
+    <nav aria-label="移动端导航" class="dz-container py-3">
+      <ul class="grid gap-1">
+        <li><a class="dz-navlink block" href="index.html" aria-current="page">首页</a></li>
+        <li><a class="dz-navlink block" href="solutions.html">产品与解决方案</a></li>
+        <li><a class="dz-navlink block" href="cases.html">客户案例</a></li>
+        <li><a class="dz-navlink block" href="docs.html">技术文档与 FAQ</a></li>
+        <li><a class="dz-navlink block" href="about.html">关于我们</a></li>
+        <li><a class="dz-navlink block" href="contact.html">联系我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="dz-section !pb-12 sm:!pb-16">
+    <div class="dz-container grid items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
+      <div class="dz-reveal">
+        <span class="dz-eyebrow">沈阳本地 · AI 私有化交付</span>
+        <h1 class="dz-h1">沈阳私有大模型部署与企业 AI 智能体定制服务商</h1>
+        <p class="dz-lead">沈阳鼎资科技有限公司专注沈阳本地 AI 技术服务：把大模型跑在企业内网与自有设备上，数据本地留存不出域。从<b class="text-mist-100">本地大模型部署</b>、<b class="text-mist-100">AI 智能体 Agent 定制</b>、<b class="text-mist-100">MCP 工具接入</b>到<b class="text-mist-100">企业私有知识库</b>与多模型调度优化，一次搭建，长期可用。</p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a class="dz-btn-primary" href="contact.html">获取部署方案与报价</a>
+          <a class="dz-btn-ghost" href="solutions.html">查看 7 项核心服务</a>
+        </div>
+        <dl class="mt-9 grid grid-cols-2 gap-5 sm:grid-cols-4">
+          <div><dt class="dz-muted">核心服务</dt><dd class="text-2xl font-semibold text-brand-300">7 项</dd></div>
+          <div><dt class="dz-muted">数据留存</dt><dd class="text-2xl font-semibold text-brand-300">本地</dd></div>
+          <div><dt class="dz-muted">适配硬件</dt><dd class="text-2xl font-semibold text-brand-300">3 类</dd></div>
+          <div><dt class="dz-muted">官网交付</dt><dd class="text-2xl font-semibold text-brand-300">3 天</dd></div>
+        </dl>
+      </div>
+      <div class="dz-reveal">
+        <picture>
+          <img src="assets/images/hero-local-llm-deployment.svg" width="800" height="500" decoding="async"
+               alt="沈阳私有大模型内网部署架构示意图：企业内网服务器与本地大模型推理节点">
+        </picture>
+        <p class="dz-muted mt-3">典型交付形态：内网推理节点 + 智能体应用层 + 私有知识库检索层，全部本地闭环。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dz-hairline bg-ink-850/60 py-6">
+    <div class="dz-container flex flex-wrap items-center gap-2">
+      <span class="dz-muted mr-2">常见落地场景：</span>
+      <span class="dz-tag">装备制造</span>
+      <span class="dz-tag">零售连锁</span>
+      <span class="dz-tag">法律与咨询</span>
+      <span class="dz-tag">医疗与质控</span>
+      <span class="dz-tag">教育培训</span>
+      <span class="dz-tag">政企办公</span>
+      <span class="dz-tag">财税代理</span>
+      <span class="dz-tag">跨境电商</span>
+    </div>
+  </section>
+
+  <section class="dz-section">
+    <div class="dz-container">
+      <div class="dz-reveal max-w-2xl">
+        <span class="dz-eyebrow">核心业务</span>
+        <h2 class="dz-h2">七项 AI 与建站服务，覆盖企业智能化全链路</h2>
+        <p class="dz-lead">不做通用套壳，按企业数据结构与硬件条件定制。以下服务可单独采购，也可组合为一体化智能化方案。</p>
+      </div>
+      <div class="dz-grid mt-10">
+        <article class="dz-card dz-card-link dz-reveal">
+          <div class="flex items-start gap-4">
+            <span class="dz-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg></span>
+            <div>
+              <h3 class="dz-h3"><a href="solutions.html#private-llm">本地私有大模型私有化部署</a></h3>
+              <p class="dz-muted mt-2">企业内网离线部署大模型，资料不出域；办公电脑、Mac、工作站均可本地推理，支持断网环境使用。</p>
+            </div>
+          </div>
+        </article>
+        <article class="dz-card dz-card-link dz-reveal">
+          <div class="flex items-start gap-4">
+            <span class="dz-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg></span>
+            <div>
+              <h3 class="dz-h3"><a href="solutions.html#agent">AI 智能体 Agent 定制开发</a></h3>
+              <p class="dz-muted mt-2">企业专属智能体搭建、自动化工作流编排、长期记忆配置，把重复性文书与查询工作交给 AI 助手。</p>
+            </div>
+          </div>
+        </article>
+        <article class="dz-card dz-card-link dz-reveal">
+          <div class="flex items-start gap-4">
+            <span class="dz-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h4M16 12h4"/><rect x="8" y="8" width="8" height="8" rx="2"/><path d="M12 4v4M12 16v4"/></svg></span>
+            <div>
+              <h3 class="dz-h3"><a href="solutions.html#mcp">MCP 协议工具调用与 Skill 定制</a></h3>
+              <p class="dz-muted mt-2">MCP 架构部署与工具接入，自定义 Skill 编写，让智能体直接读写企业系统、数据库与业务接口。</p>
+            </div>
+          </div>
+        </article>
+        <article class="dz-card dz-card-link dz-reveal">
+          <div class="flex items-start gap-4">
+            <span class="dz-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h6M4 12h10M4 18h6"/><circle cx="18" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M14 12l4-4M14 12l4 4"/></svg></span>
+            <div>
+              <h3 class="dz-h3"><a href="solutions.html#model-scheduling">多模型调度优化</a></h3>
+              <p class="dz-muted mt-2">DeepSeek、通义、Gemini 等多模型统一调度与推理加速，按任务自动路由，并完成硬件算力适配调优。</p>
+            </div>
+          </div>
+        </article>
+        <article class="dz-card dz-card-link dz-reveal">
+          <div class="flex items-start gap-4">
+            <span class="dz-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5h6l2 2h8v12H4z"/><path d="M9 13l2 2 4-4"/></svg></span>
+            <div>
+              <h3 class="dz-h3"><a href="solutions.html#knowledge-base">企业私有知识库搭建</a></h3>
+              <p class="dz-muted mt-2">行业文档入库、私有资料 AI 问答与智能检索，构建内部培训问答系统，答案可溯源到原始文件。</p>
+            </div>
+          </div>
+        </article>
+        <article class="dz-card dz-card-link dz-reveal">
+          <div class="flex items-start gap-4">
+            <span class="dz-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></svg></span>
+            <div>
+              <h3 class="dz-h3"><a href="solutions.html#hardware">AI 系统与硬件适配优化</a></h3>
+              <p class="dz-muted mt-2">Mac M 系列、企业工作站大模型运行优化，量化调优与性能散热策略，用现有设备跑出稳定响应速度。</p>
+            </div>
+          </div>
+        </article>
+        <article class="dz-card dz-card-link dz-reveal">
+          <div class="flex items-start gap-4">
+            <span class="dz-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 13h8M8 16h5"/></svg></span>
+            <div>
+              <h3 class="dz-h3"><a href="solutions.html#website">静态企业官网定制服务</a></h3>
+              <p class="dz-muted mt-2">中小企业纯静态官网制作与 SEO 优化建站，域名绑定、免费托管部署指导，加载快、收录友好。</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dz-hairline dz-section bg-ink-850/40">
+    <div class="dz-container grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+      <div class="dz-reveal">
+        <span class="dz-eyebrow">技术优势</span>
+        <h2 class="dz-h2">为什么企业选择我们做本地大模型部署</h2>
+        <p class="dz-lead">我们在沈阳本地交付，从硬件选型到模型调优、从数据入库到员工培训，全链路由同一支技术团队负责，不转包、不留黑盒。</p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a class="dz-btn-ghost" href="docs.html">阅读技术文档与 FAQ</a>
+          <a class="dz-btn-ghost" href="cases.html">查看客户案例</a>
+        </div>
+      </div>
+      <div class="dz-grid !gap-4 sm:!grid-cols-2">
+        <div class="dz-card dz-reveal">
+          <h3 class="dz-h3">数据不出域</h3>
+          <p class="dz-muted mt-2">模型与知识库全部署在企业内网或自有设备，资料不外传、不进入第三方训练，满足内部保密与审计要求。</p>
+        </div>
+        <div class="dz-card dz-reveal">
+          <h3 class="dz-h3">硬件成本可控</h3>
+          <p class="dz-muted mt-2">优先复用现有办公电脑、Mac M 系列与工作站，通过量化与调度把可用算力压到极限，不必先买 GPU 服务器。</p>
+        </div>
+        <div class="dz-card dz-reveal">
+          <h3 class="dz-h3">多模型可替换</h3>
+          <p class="dz-muted mt-2">DeepSeek、通义千问、Gemini 等统一接入与路由，模型升级只需替换配置，上层智能体与知识库无需重做。</p>
+        </div>
+        <div class="dz-card dz-reveal">
+          <h3 class="dz-h3">答案可溯源</h3>
+          <p class="dz-muted mt-2">知识库问答带原文引用与段落定位，员工能核对依据，避免“看起来对”的回答被直接用于业务决策。</p>
+        </div>
+        <div class="dz-card dz-reveal">
+          <h3 class="dz-h3">流程可自动化</h3>
+          <p class="dz-muted mt-2">通过 MCP 工具与 Skill 把查询、填报、汇总等步骤串成工作流，智能体不只回答问题，还能执行动作。</p>
+        </div>
+        <div class="dz-card dz-reveal">
+          <h3 class="dz-h3">交付后可持续</h3>
+          <p class="dz-muted mt-2">交付文档、操作手册与培训一并给出，后续新增文档、新增工具接入可按文档自行维护。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dz-section">
+    <div class="dz-container">
+      <div class="dz-reveal max-w-2xl">
+        <span class="dz-eyebrow">交付流程</span>
+        <h2 class="dz-h2">五步落地：从需求梳理到长期运维</h2>
+      </div>
+      <ol class="mt-10 grid gap-5 md:grid-cols-3 lg:grid-cols-5">
+        <li class="dz-card dz-reveal"><span class="font-mono text-xs text-brand-300">STEP 01</span><h3 class="dz-h3 mt-2">需求与场景梳理</h3><p class="dz-muted mt-2">明确要解决的业务问题、数据规模与使用人数，确定优先级。</p></li>
+        <li class="dz-card dz-reveal"><span class="font-mono text-xs text-brand-300">STEP 02</span><h3 class="dz-h3 mt-2">环境与硬件评估</h3><p class="dz-muted mt-2">盘点现有电脑、Mac、工作站与网络条件，给出算力与预算建议。</p></li>
+        <li class="dz-card dz-reveal"><span class="font-mono text-xs text-brand-300">STEP 03</span><h3 class="dz-h3 mt-2">模型选型与部署</h3><p class="dz-muted mt-2">选定模型与量化方案，在内网完成部署与推理性能调优。</p></li>
+        <li class="dz-card dz-reveal"><span class="font-mono text-xs text-brand-300">STEP 04</span><h3 class="dz-h3 mt-2">知识库与智能体</h3><p class="dz-muted mt-2">文档入库、检索链路搭建、MCP 工具与 Skill 定制、流程编排。</p></li>
+        <li class="dz-card dz-reveal"><span class="font-mono text-xs text-brand-300">STEP 05</span><h3 class="dz-h3 mt-2">验收培训与运维</h3><p class="dz-muted mt-2">按验收清单测试，交付文档并培训员工，提供后续升级支持。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="dz-hairline dz-section bg-ink-850/40">
+    <div class="dz-container">
+      <div class="dz-reveal flex flex-wrap items-end justify-between gap-4">
+        <div class="max-w-2xl">
+          <span class="dz-eyebrow">案例预览</span>
+          <h2 class="dz-h2">沈阳本地企业智能化落地案例</h2>
+          <p class="dz-lead">案例资料按行业整理，涉及企业信息的部分已做脱敏处理，完整案例可在沟通后提供。</p>
+        </div>
+        <a class="dz-btn-ghost" href="cases.html">查看全部案例</a>
+      </div>
+      <div class="dz-grid mt-10">
+        <article class="dz-card dz-card-link dz-reveal">
+          <img src="assets/images/case-manufacturing.svg" width="800" height="500" loading="lazy" decoding="async" alt="沈阳装备制造企业私有知识库与图纸检索 AI 部署案例">
+          <h3 class="dz-h3 mt-4"><a href="cases.html#case-manufacturing">装备制造 · 技术文档智能检索</a></h3>
+          <p class="dz-muted mt-2">把多年积累的工艺与售后文档接入私有知识库，工程师在内网即可用自然语言定位参数与处置方案。</p>
+        </article>
+        <article class="dz-card dz-card-link dz-reveal">
+          <img src="assets/images/case-retail.svg" width="800" height="500" loading="lazy" decoding="async" alt="沈阳零售连锁企业 AI 智能体门店运营问答与报表助手案例">
+          <h3 class="dz-h3 mt-4"><a href="cases.html#case-retail">零售连锁 · 门店运营 AI 助手</a></h3>
+          <p class="dz-muted mt-2">为门店与总部搭建专属 AI 智能体，统一回答制度与陈列问题，并自动汇总日报数据。</p>
+        </article>
+        <article class="dz-card dz-card-link dz-reveal">
+          <img src="assets/images/case-legal.svg" width="800" height="500" loading="lazy" decoding="async" alt="沈阳法律服务机构私有文档 AI 问答与合同知识库部署案例">
+          <h3 class="dz-h3 mt-4"><a href="cases.html#case-legal">法律服务 · 合同与制度知识库</a></h3>
+          <p class="dz-muted mt-2">合同模板与制度文件本地入库，AI 问答带原文引用，敏感资料全程不出内网。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dz-section">
+    <div class="dz-container grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+      <div>
+        <div class="dz-reveal max-w-2xl">
+          <span class="dz-eyebrow">常见问题</span>
+          <h2 class="dz-h2">关于沈阳本地大模型部署的高频疑问</h2>
+        </div>
+        <div class="mt-8 grid gap-3">
+          <details class="dz-faq dz-reveal">
+            <summary>企业没有 GPU 服务器，可以部署本地大模型吗？</summary>
+            <div class="dz-faq-body">可以。多数办公场景使用量化后的中小参数模型即可，普通办公电脑、Mac M 系列与现有工作站能够胜任。我们会先评估硬件，再决定模型参数与量化档位，避免一开始就采购服务器。</div>
+          </details>
+          <details class="dz-faq dz-reveal">
+            <summary>私有化部署后，资料会不会被模型厂商用于训练？</summary>
+            <div class="dz-faq-body">不会。私有化部署的模型运行在企业内网或本地设备，文档与问答记录都留在企业内部，不经过第三方接口，也不参与任何外部训练。</div>
+          </details>
+          <details class="dz-faq dz-reveal">
+            <summary>AI 智能体能直接操作我们的业务系统吗？</summary>
+            <div class="dz-faq-body">可以，通过 MCP 协议与自定义 Skill 把业务系统接口封装为受控工具，智能体按权限查询或写入数据，操作范围与审批边界在实施阶段明确约定。</div>
+          </details>
+        </div>
+        <p class="mt-6"><a class="dz-btn-ghost" href="docs.html">查看全部 FAQ</a></p>
+      </div>
+      <div class="dz-card dz-reveal !bg-ink-800">
+        <h2 class="dz-h2">先聊聊需求，再谈方案</h2>
+        <p class="dz-lead">说明你希望解决的问题与现有设备情况，我们会在 1 个工作日内给出可执行的部署思路与预算区间。</p>
+        <dl class="mt-6 space-y-4 text-sm">
+          <div>
+            <dt class="dz-muted">商务电话</dt>
+            <dd class="mt-1 text-lg font-semibold text-mist-100"><a href="tel:15940105440">15940105440</a></dd>
+          </div>
+          <div>
+            <dt class="dz-muted">商务邮箱</dt>
+            <dd class="mt-1 text-lg font-semibold text-mist-100"><a href="mailto:9000233@qq.com">9000233@qq.com</a></dd>
+          </div>
+          <div>
+            <dt class="dz-muted">服务范围</dt>
+            <dd class="mt-1 text-mist-200">沈阳市区上门沟通，辽宁全省可远程与现场结合交付</dd>
+          </div>
+        </dl>
+        <a class="dz-btn-primary mt-7 w-full" href="contact.html">提交项目需求</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="dz-hairline bg-ink-950/70">
+  <div class="dz-container grid gap-9 py-12 md:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <div class="flex items-center gap-3">
+        <img src="assets/images/logo-mark.svg" width="32" height="32" alt="沈阳鼎资科技 页脚 Logo 标识">
+        <span class="text-[0.95rem] font-semibold text-mist-100">沈阳鼎资科技有限公司</span>
+      </div>
+      <p class="dz-muted mt-3">沈阳本地专业 AI 技术服务、私有大模型部署、企业智能化解决方案服务商。</p>
+    </div>
+    <nav aria-label="页脚站点导航">
+      <h2 class="text-sm font-semibold text-mist-100">快速导航</h2>
+      <ul class="mt-3 space-y-2 text-sm">
+        <li><a class="text-mist-300 hover:text-brand-300" href="index.html">首页</a></li>
+        <li><a class="text-mist-300 hover:text-brand-300" href="solutions.html">产品与解决方案</a></li>
+        <li><a class="text-mist-300 hover:text-brand-300" href="cases.html">客户案例</a></li>
+        <li><a class="text-mist-300 hover:text-brand-300" href="docs.html">技术文档与 FAQ</a></li>
+        <li><a class="text-mist-300 hover:text-brand-300" href="about.html">关于我们</a></li>
+        <li><a class="text-mist-300 hover:text-brand-300" href="contact.html">联系我们</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2 class="text-sm font-semibold text-mist-100">服务关键词</h2>
+      <p class="mt-3 flex flex-wrap gap-2">
+        <span class="dz-tag">沈阳 AI 部署</span>
+        <span class="dz-tag">沈阳私有大模型</span>
+        <span class="dz-tag">沈阳 AI 智能体</span>
+        <span class="dz-tag">企业私有知识库</span>
+        <span class="dz-tag">MCP 智能体</span>
+        <span class="dz-tag">本地大模型部署</span>
+        <span class="dz-tag">企业 AI 定制</span>
+        <span class="dz-tag">AI 模型调度</span>
+        <span class="dz-tag">沈阳科技建站</span>
+        <span class="dz-tag">静态官网定制</span>
+      </p>
+    </div>
+    <div>
+      <h2 class="text-sm font-semibold text-mist-100">联系方式</h2>
+      <ul class="mt-3 space-y-2 text-sm text-mist-300">
+        <li>商务邮箱：<a class="hover:text-brand-300" href="mailto:9000233@qq.com">9000233@qq.com</a></li>
+        <li>TEL：<a class="hover:text-brand-300" href="tel:15940105440">15940105440</a></li>
+        <li>服务区域：沈阳市（和平 / 沈河 / 铁西 / 皇姑 / 大东 / 浑南 / 于洪 / 沈北 / 苏家屯）及辽宁全省</li>
+      </ul>
+    </div>
+  </div>
+  <div class="dz-hairline">
+    <div class="dz-container flex flex-col gap-2 py-5 text-xs text-mist-600 sm:flex-row sm:items-center sm:justify-between">
+      <p>© <span id="year">2026</span> 沈阳鼎资科技有限公司 版权所有</p>
+      <p>商务邮箱 <a class="hover:text-brand-300" href="mailto:9000233@qq.com">9000233@qq.com</a> TEL：<a class="hover:text-brand-300" href="tel:15940105440">15940105440</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

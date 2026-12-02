@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>技术文档与 FAQ_本地大模型部署·MCP 智能体常见问题 | 沈阳鼎资科技</title>
+<meta name="description" content="沈阳本地大模型部署技术文档与 FAQ：硬件与内存要求、模型选型对比、量化与推理加速、MCP 接入配置、私有知识库检索链路、数据安全说明，以及企业 AI 定制常见问答。">
+<meta name="keywords" content="本地大模型部署要求, 大模型量化, MCP 接入配置, 企业私有知识库检索, 沈阳 AI 部署 FAQ, AI 模型调度">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="author" content="沈阳鼎资科技有限公司">
+<meta name="theme-color" content="#0B1220">
+<link rel="canonical" href="https://www.dingzikeji.com/docs.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="沈阳鼎资科技">
+<meta property="og:title" content="技术文档与 FAQ | 沈阳鼎资科技">
+<meta property="og:description" content="本地大模型部署环境要求、模型选型、量化调优、MCP 接入、知识库检索链路与数据安全说明，并附企业 AI 定制常见问题。">
+<meta property="og:url" content="https://www.dingzikeji.com/docs.html">
+<meta property="og:image" content="https://www.dingzikeji.com/assets/images/og-share.svg">
+<meta property="og:locale" content="zh_CN">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="favicon.ico">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<link rel="stylesheet" href="assets/css/tailwind.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "没有独立显卡的办公电脑可以部署本地大模型吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。16GB 内存的办公电脑可运行小参数量化模型，用于文书改写、公文润色与日常问答；若需要更长上下文或更高准确率，建议使用 24GB 以上内存的设备或 Mac M 系列。"}},
+    {"@type": "Question", "name": "Mac M 系列跑大模型需要注意什么？", "acceptedAnswer": {"@type": "Answer", "text": "关键是统一内存容量。建议预留内存不低于模型量化文件体积的 1.5 倍，控制上下文长度以避免内存压力，并选择适配 Apple Silicon 的模型格式以获得 GPU 加速。"}},
+    {"@type": "Question", "name": "私有化部署后资料会被模型厂商用于训练吗？", "acceptedAnswer": {"@type": "Answer", "text": "不会。私有化部署的推理过程在企业内网或本地设备完成，文档与问答记录不经过第三方接口，也不参与任何外部模型训练。"}},
+    {"@type": "Question", "name": "量化会不会明显降低模型效果？", "acceptedAnswer": {"@type": "Answer", "text": "常用 4 位量化在多数企业场景（检索问答、文书改写、摘要）与全精度差异较小，但在复杂推理与长链计算上会有衰减。我们会用客户真实问题做对照测试后再确定档位。"}},
+    {"@type": "Question", "name": "MCP 接入需要我们改造现有系统吗？", "acceptedAnswer": {"@type": "Answer", "text": "通常不需要大改。我们通过 MCP Server 把已有接口、数据库查询与文件服务封装为工具，业务系统只需提供可用的接口与账号权限，改动集中在鉴权与字段约定。"}},
+    {"@type": "Question", "name": "企业私有知识库需要准备哪些资料？", "acceptedAnswer": {"@type": "Answer", "text": "制度文件、操作手册、工艺与售后记录、合同与模板、培训课件等均可入库。建议先提供 1-2 类最常被查询的资料做小范围验证，再扩展到全部资料。"}},
+    {"@type": "Question", "name": "知识库回答如何保证可核对？", "acceptedAnswer": {"@type": "Answer", "text": "检索链路会保留命中片段与来源文件，回答附带原文引用与段落位置，员工可点击回到原文件核对，避免无依据的回答进入业务决策。"}},
+    {"@type": "Question", "name": "多模型调度会带来额外成本吗？", "acceptedAnswer": {"@type": "Answer", "text": "调度层本身不产生额外费用，反而通过按任务分配模型降低总体开销：简单任务走轻量本地模型，复杂任务再交给更大参数或外部模型。"}},
+    {"@type": "Question", "name": "静态企业官网需要服务器和数据库吗？", "acceptedAnswer": {"@type": "Answer", "text": "不需要。纯静态站点由 HTML、CSS 与少量 JavaScript 构成，可直接托管在免费静态托管服务上，无需服务器与数据库，也几乎没有被入侵的风险面。"}},
+    {"@type": "Question", "name": "新做的静态网站多久能被百度收录？", "acceptedAnswer": {"@type": "Answer", "text": "在完成站点地图提交与基础 SEO 配置后，通常数日至数周开始收录，取决于域名历史、内容质量与更新频率。我们会随站点交付 sitemap.xml、robots.txt 与提交指引。"}},
+    {"@type": "Question", "name": "AI 智能体可以连接企业微信或内部系统吗？", "acceptedAnswer": {"@type": "Answer", "text": "可以。通过 MCP 工具封装消息接口与业务查询接口后，智能体可在授权范围内推送通知与读取数据，涉及写入的操作会设置人工确认节点。"}},
+    {"@type": "Question", "name": "项目交付后我们能否自行维护？", "acceptedAnswer": {"@type": "Answer", "text": "可以。交付包含部署文档、操作手册与培训，日常新增文档、修改提示词与调整工具配置都可由企业内部人员按文档完成。"}}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="dz-skip" href="#main">跳到主要内容</a>
+
+<header class="sticky top-0 z-40 border-b border-ink-600/50 bg-ink-900/85 backdrop-blur supports-[backdrop-filter]:bg-ink-900/70">
+  <div class="dz-container flex h-16 items-center justify-between gap-4">
+    <a href="index.html" class="flex items-center gap-3" aria-label="沈阳鼎资科技 - 返回首页">
+      <img src="assets/images/logo-mark.svg" width="34" height="34" alt="沈阳鼎资科技 Logo 标识">
+      <span class="leading-tight">
+        <span class="block text-[0.95rem] font-semibold text-mist-100">沈阳鼎资科技</span>
+        <span class="hidden text-[0.7rem] text-mist-600 sm:block">私有大模型 · AI 智能体 · 企业智能化</span>
+      </span>
+    </a>
+    <nav aria-label="主导航" class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        <li><a class="dz-navlink" href="index.html">首页</a></li>
+        <li><a class="dz-navlink" href="solutions.html">产品与解决方案</a></li>
+        <li><a class="dz-navlink" href="cases.html">客户案例</a></li>
+        <li><a class="dz-navlink" href="docs.html" aria-current="page">技术文档与 FAQ</a></li>
+        <li><a class="dz-navlink" href="about.html">关于我们</a></li>
+        <li><a class="dz-navlink" href="contact.html">联系我们</a></li>
+      </ul>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a class="dz-btn-primary px-4 py-2 text-sm" href="contact.html">预约评估</a>
+      <button id="navToggle" type="button" class="dz-btn-ghost px-3 py-2 lg:hidden" aria-controls="mobileNav" aria-expanded="false" aria-label="展开导航菜单">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobileNav" class="hidden border-t border-ink-600/50 bg-ink-850 lg:hidden">
+    <nav aria-label="移动端导航" class="dz-container py-3">
+      <ul class="grid gap-1">
+        <li><a class="dz-navlink block" href="index.html">首页</a></li>
+        <li><a class="dz-navlink block" href="solutions.html">产品与解决方案</a></li>
+        <li><a class="dz-navlink block" href="cases.html">客户案例</a></li>
+        <li><a class="dz-navlink block" href="docs.html" aria-current="page">技术文档与 FAQ</a></li>
+        <li><a class="dz-navlink block" href="about.html">关于我们</a></li>
+        <li><a class="dz-navlink block" href="contact.html">联系我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="dz-section !pb-8">
+    <div class="dz-container">
+      <span class="dz-eyebrow">技术文档与 FAQ</span>
+      <h1 class="dz-h1">本地大模型部署与 AI 智能体实施技术文档</h1>
+      <p class="dz-lead">本文档整理我们在企业项目中反复确认的环境要求、选型判断与实施细节，供企业技术负责人立项评估使用。文中参数为通用参考值，实际配置以现场硬件与数据情况为准。</p>
+      <nav aria-label="文档目录" class="dz-card mt-8 !p-5">
+        <h2 class="text-sm font-semibold text-mist-100">文档目录</h2>
+        <ul class="mt-3 grid gap-2 text-sm sm:grid-cols-2 lg:grid-cols-3">
+          <li><a class="text-brand-300 hover:text-brand-200" href="#env-doc">01 部署环境与硬件要求</a></li>
+          <li><a class="text-brand-300 hover:text-brand-200" href="#model-doc">02 模型选型建议</a></li>
+          <li><a class="text-brand-300 hover:text-brand-200" href="#quant-doc">03 量化与推理加速</a></li>
+          <li><a class="text-brand-300 hover:text-brand-200" href="#mcp-doc">04 MCP 接入说明</a></li>
+          <li><a class="text-brand-300 hover:text-brand-200" href="#rag-doc">05 知识库检索链路</a></li>
+          <li><a class="text-brand-300 hover:text-brand-200" href="#security-doc">06 数据安全与合规</a></li>
+          <li><a class="text-brand-300 hover:text-brand-200" href="#website-doc">07 静态网站 SEO 要点</a></li>
+          <li><a class="text-brand-300 hover:text-brand-200" href="#faq">08 常见问题 FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <section id="env-doc" class="dz-anchor-offset dz-section !pt-8">
+    <div class="dz-container">
+      <div class="dz-reveal max-w-3xl">
+        <span class="font-mono text-xs text-brand-300">DOC 01</span>
+        <h2 class="dz-h2 mt-2">部署环境与硬件要求</h2>
+        <p class="dz-lead">本地推理的瓶颈通常是内存与显存，而不是 CPU。下表按常见设备给出可运行范围，作为立项初期的粗判依据。</p>
+      </div>
+      <div class="dz-table-wrap mt-6 dz-reveal">
+        <table class="dz-table">
+          <caption class="sr-only">本地大模型部署硬件档位与适用场景参考</caption>
+          <thead>
+            <tr><th scope="col">设备类型</th><th scope="col">内存 / 显存</th><th scope="col">建议模型规模</th><th scope="col">适用场景</th><th scope="col">并发能力</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>办公笔记本</td><td>16GB 内存</td><td>小参数量化模型</td><td>文书改写、公文润色、短问答</td><td>1-2 人</td></tr>
+            <tr><td>Mac M 系列</td><td>24-32GB 统一内存</td><td>中小参数量化模型</td><td>知识库问答、代码辅助、长文摘要</td><td>2-5 人</td></tr>
+            <tr><td>Mac M 系列高配</td><td>48-64GB 统一内存</td><td>中参数模型 + 长上下文</td><td>多部门共用、批量文档处理</td><td>5-10 人</td></tr>
+            <tr><td>x86 工作站 + 独显</td><td>32GB 内存 + 12-24GB 显存</td><td>中参数模型（显存驻留）</td><td>稳定服务、检索问答与智能体执行</td><td>5-15 人</td></tr>
+            <tr><td>GPU 服务器</td><td>48GB 及以上显存</td><td>较大参数模型</td><td>全公司共用、复杂推理与高频调用</td><td>20 人以上</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="dz-h3 mt-8">环境检查清单</h3>
+      <ul class="dz-list mt-3">
+        <li>系统版本与运行时依赖：Windows 10/11、macOS 13+、主流 Linux 发行版均可</li>
+        <li>可用磁盘空间：模型文件与索引库需预留充足空间，建议 100GB 以上</li>
+        <li>网络策略：全离线部署需确认无强制外联策略；混合模式需开通指定地址</li>
+        <li>权限模型：按部门划分知识库访问范围，明确管理员与只读用户</li>
+        <li>备份方式：模型、索引与配置的备份周期与恢复演练安排</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="model-doc" class="dz-anchor-offset dz-hairline dz-section bg-ink-850/40">
+    <div class="dz-container">
+      <div class="dz-reveal max-w-3xl">
+        <span class="font-mono text-xs text-brand-300">DOC 02</span>
+        <h2 class="dz-h2 mt-2">模型选型建议：DeepSeek、通义千问与 Gemini</h2>
+        <p class="dz-lead">没有“最好”的模型，只有适合任务的模型。企业常见做法是本地模型处理敏感与高频任务，外部模型处理复杂或多模态任务，通过统一调度层屏蔽差异。</p>
+      </div>
+      <div class="dz-table-wrap mt-6 dz-reveal">
+        <table class="dz-table">
+          <caption class="sr-only">常用模型方向与适用任务对照</caption>
+          <thead><tr><th scope="col">模型方向</th><th scope="col">优势</th><th scope="col">部署形态</th><th scope="col">典型任务</th></tr></thead>
+          <tbody>
+            <tr><td>DeepSeek 系列</td><td>推理与代码能力强，中文表现好</td><td>可本地部署，也可 API 接入</td><td>技术问答、代码辅助、逻辑推演</td></tr>
+            <tr><td>通义千问系列</td><td>中文长文成熟，量化版本丰富</td><td>本地部署友好，档位可选</td><td>知识库问答、公文与制度处理</td></tr>
+            <tr><td>Gemini 系列</td><td>多模态理解与长上下文能力强</td><td>以接口方式接入</td><td>图文混排资料理解、长文档分析</td></tr>
+            <tr><td>轻量本地模型</td><td>资源占用低，响应快</td><td>办公电脑即可运行</td><td>改写、摘要、分类、模板填充</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="dz-h3 mt-8">选型判断顺序</h3>
+      <ul class="dz-list mt-3">
+        <li>先看数据是否允许外发：不允许则全部走本地模型，不接入外部接口</li>
+        <li>再看任务复杂度：模板化任务用轻量模型，复杂推理再升级规模</li>
+        <li>最后看并发与响应时限：并发高则考虑显存驻留与批处理，而非换更大模型</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="quant-doc" class="dz-anchor-offset dz-section">
+    <div class="dz-container grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+      <div class="dz-reveal">
+        <span class="font-mono text-xs text-brand-300">DOC 03</span>
+        <h2 class="dz-h2 mt-2">量化与推理加速</h2>
+        <p class="dz-lead">量化通过降低权重精度换取内存占用与速度收益，是在现有设备上跑大模型的核心手段。选择档位时需要在精度、内存与速度之间找平衡。</p>
+        <h3 class="dz-h3 mt-6">常用量化档位</h3>
+        <div class="dz-table-wrap mt-3">
+          <table class="dz-table">
+            <caption class="sr-only">量化档位对照</caption>
+            <thead><tr><th scope="col">档位</th><th scope="col">内存占用</th><th scope="col">精度影响</th><th scope="col">建议</th></tr></thead>
+            <tbody>
+              <tr><td>FP16</td><td>高</td><td>基准</td><td>显存充足时使用</td></tr>
+              <tr><td>INT8 / Q5</td><td>中高</td><td>很小</td><td>工作站与高配 Mac</td></tr>
+              <tr><td>INT4 / Q4</td><td>低</td><td>多数场景可接受</td><td>办公电脑与中配 Mac 首选</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="dz-h3 mt-8">加速手段</h3>
+        <ul class="dz-list mt-3">
+          <li>模型格式适配：选择匹配硬件的运行时与模型格式，启用 GPU 或统一内存加速</li>
+          <li>上下文长度控制：按实际需要限制上下文，避免内存压力导致速度骤降</li>
+          <li>KV 缓存与复用：会话与检索结果复用，减少重复计算</li>
+          <li>并发与批处理：多人共用时设置队列与最大并发，防止单请求拖慢全部用户</li>
+          <li>散热与功耗：长时间高负载时控制温度与功耗，避免降频影响响应时间</li>
+        </ul>
+      </div>
+      <div class="dz-reveal">
+        <img src="assets/images/solution-hardware.svg" width="800" height="500" loading="lazy" decoding="async" alt="大模型量化调优与推理加速示意图：内存占用与响应速度对照">
+        <div class="dz-card mt-6 !bg-ink-800">
+          <h3 class="dz-h3">实测建议</h3>
+          <p class="dz-muted mt-2">用客户真实问题准备 20-50 条测试样本，在同一批问题上对比不同量化档位的回答质量与响应时间，再决定档位。仅凭通用榜单选模型，容易在专业文档场景上失准。</p>
+          <p class="mt-4"><a class="text-brand-300 hover:text-brand-200" href="solutions.html#hardware">查看硬件适配优化服务 →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="mcp-doc" class="dz-anchor-offset dz-hairline dz-section bg-ink-850/40">
+    <div class="dz-container">
+      <div class="dz-reveal max-w-3xl">
+        <span class="font-mono text-xs text-brand-300">DOC 04</span>
+        <h2 class="dz-h2 mt-2">MCP 接入说明</h2>
+        <p class="dz-lead">MCP（Model Context Protocol）用统一协议把外部工具与数据源暴露给模型。实施时把企业已有能力封装为工具，智能体按权限调用，避免为每个系统单独写对接代码。</p>
+      </div>
+      <div class="dz-grid mt-8 !gap-5 lg:!grid-cols-2">
+        <div class="dz-card dz-reveal">
+          <h3 class="dz-h3">接入步骤</h3>
+          <ol class="dz-list mt-3">
+            <li>梳理可封装能力：数据库查询、文件读取、消息推送、业务接口调用</li>
+            <li>定义工具清单：输入参数、输出结构、失败返回与超时约定</li>
+            <li>实现 MCP Server：在内网部署，配置鉴权与可访问范围</li>
+            <li>客户端配置：智能体运行时注册 Server 与工具白名单</li>
+            <li>权限与确认策略：写操作与高风险动作设置人工确认节点</li>
+            <li>联调与验收：按业务场景回归测试，记录调用日志</li>
+          </ol>
+        </div>
+        <div class="dz-card dz-reveal">
+          <h3 class="dz-h3">配置示意</h3>
+          <p class="dz-muted mt-2">以下为客户端配置结构示意，实际字段以所用运行时为准：</p>
+          <pre class="dz-table-wrap mt-3 !rounded-xl2 bg-ink-950/80 p-4 text-xs leading-relaxed text-mist-200 overflow-x-auto"><code>{
+  "mcpServers": {
+    "dingzi-biz": {
+      "command": "npx",
+      "args": ["-y", "@your-org/mcp-biz-server"],
+      "env": {
+        "DB_HOST": "内网数据库地址",
+        "API_TOKEN": "由企业内部签发"
+      }
+    }
+  }
+}</code></pre>
+          <p class="dz-muted mt-3">要点：工具名称与参数命名保持稳定，智能体的提示词与 Skill 才能长期复用；凭据统一走环境变量，不写入代码仓库。</p>
+          <p class="mt-4"><a class="text-brand-300 hover:text-brand-200" href="solutions.html#mcp">查看 MCP 工具接入服务 →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rag-doc" class="dz-anchor-offset dz-section">
+    <div class="dz-container grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
+      <div class="dz-reveal">
+        <img src="assets/images/solution-knowledge-base.svg" width="800" height="500" loading="lazy" decoding="async" alt="企业私有知识库检索链路示意图：文档解析、分块、向量索引与检索重排">
+      </div>
+      <div class="dz-reveal">
+        <span class="font-mono text-xs text-brand-300">DOC 05</span>
+        <h2 class="dz-h2 mt-2">企业私有知识库检索链路</h2>
+        <p class="dz-lead">知识库能不能用，取决于检索质量而不是模型大小。标准链路分五段，每一段都按企业文档结构定制参数。</p>
+        <ol class="dz-list mt-6">
+          <li>文档解析：Word / PDF / Excel / 扫描件文本提取，保留标题层级与表格结构</li>
+          <li>清洗与分块：按章节与语义分段，控制块长度与重叠，保留元数据（部门、版本、日期）</li>
+          <li>索引构建：向量索引与关键词索引并存，支持按元数据过滤</li>
+          <li>检索与重排：混合召回后重排，命中片段附带来源与位置</li>
+          <li>生成与引用：模型基于命中片段作答，输出引用编号，可回溯原文核对</li>
+        </ol>
+        <h3 class="dz-h3 mt-8">质量验证方法</h3>
+        <ul class="dz-list mt-3">
+          <li>准备真实提问集，逐条检查是否命中正确文件与段落</li>
+          <li>记录未命中原因：文档缺失、分块过碎、术语未统一或版本混淆</li>
+          <li>按结果调整分块策略与元数据规则，再回归测试</li>
+        </ul>
+        <p class="mt-6"><a class="text-brand-300 hover:text-brand-200" href="solutions.html#knowledge-base">查看私有知识库搭建服务 →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="security-doc" class="dz-anchor-offset dz-hairline dz-section bg-ink-850/40">
+    <div class="dz-container">
+      <div class="dz-reveal max-w-3xl">
+        <span class="font-mono text-xs text-brand-300">DOC 06</span>
+        <h2 class="dz-h2 mt-2">数据安全与合规说明</h2>
+        <p class="dz-lead">企业智能化项目的数据边界需要在实施前明确。以下为标准做法，可按客户内部管理制度加严。</p>
+      </div>
+      <div class="dz-grid mt-8">
+        <div class="dz-card dz-reveal">
+          <h3 class="dz-h3">数据不出域</h3>
+          <p class="dz-muted mt-2">模型、索引与问答记录全部署在企业内网或本地设备；如需接入外部模型，仅发送必要文本且事先确认范围，敏感字段做脱敏处理。</p>
+        </div>
+        <div class="dz-card dz-reveal">
+          <h3 class="dz-h3">权限与最小授权</h3>
+          <p class="dz-muted mt-2">按部门与岗位划分知识库范围，智能体工具调用受白名单约束，写操作与跨部门查询需要额外授权。</p>
+        </div>
+        <div class="dz-card dz-reveal">
+          <h3 class="dz-h3">日志留痕与审计</h3>
+          <p class="dz-muted mt-2">查询记录、工具调用与配置变更本地留痕，保留期由企业内部制度确定，便于事后核查与责任界定。</p>
+        </div>
+        <div class="dz-card dz-reveal">
+          <h3 class="dz-h3">备份与恢复</h3>
+          <p class="dz-muted mt-2">模型、索引与配置定期备份并演练恢复，避免设备故障导致知识库无法使用；备份介质同样受权限控制。</p>
+        </div>
+        <div class="dz-card dz-reveal">
+          <h3 class="dz-h3">人工复核环节</h3>
+          <p class="dz-muted mt-2">涉及合同、财务、医疗与人事等内容的输出仅作辅助参考，最终判断由具备资质的人员完成，界面明确提示依据来源。</p>
+        </div>
+        <div class="dz-card dz-reveal">
+          <h3 class="dz-h3">交付边界清晰</h3>
+          <p class="dz-muted mt-2">交付文档写明系统组成、数据流向、凭据保管责任与运维归属，企业后续自行维护时有明确依据。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="website-doc" class="dz-anchor-offset dz-section">
+    <div class="dz-container">
+      <div class="dz-reveal max-w-3xl">
+        <span class="font-mono text-xs text-brand-300">DOC 07</span>
+        <h2 class="dz-h2 mt-2">静态企业官网 SEO 与性能要点</h2>
+        <p class="dz-lead">本站自身即按以下规范实现，可直接作为交付标准参考。静态站的优势是加载快、托管免费、维护简单，收录表现取决于基础规范是否到位。</p>
+      </div>
+      <div class="dz-grid mt-8 !gap-5 lg:!grid-cols-3">
+        <div class="dz-card dz-reveal">
+          <h3 class="dz-h3">页面级规范</h3>
+          <ul class="dz-list mt-3">
+            <li>每页唯一 <code>title</code> 与 <code>description</code>，自然包含地域与业务关键词</li>
+            <li>每页仅一个 <code>h1</code>，标题层级连续不跳级</li>
+            <li>正文内容直接写在 HTML 中，不依赖脚本渲染</li>
+            <li>图片设置关键词 <code>alt</code> 与宽高，非首屏图片懒加载</li>
+          </ul>
+        </div>
+        <div class="dz-card dz-reveal">
+          <h3 class="dz-h3">站点级规范</h3>
+          <ul class="dz-list mt-3">
+            <li><code>sitemap.xml</code> 与 <code>robots.txt</code> 置于根目录</li>
+            <li>每页配置 <code>canonical</code>，URL 无多余参数</li>
+            <li>结构化数据：机构信息与 FAQ 标注，便于结果展示增强</li>
+            <li>页面间内部链接合理，重要页面不超过两次点击</li>
+          </ul>
+        </div>
+        <div class="dz-card dz-reveal">
+          <h3 class="dz-h3">性能要点</h3>
+          <ul class="dz-list mt-3">
+            <li>样式预编译为静态 CSS，避免运行时框架开销</li>
+            <li>使用系统字体与矢量图形，减少外部请求</li>
+            <li>脚本精简且延迟加载，不阻塞首屏渲染</li>
+            <li>图片显式声明宽高，避免布局偏移影响体验评分</li>
+          </ul>
+        </div>
+      </div>
+      <p class="mt-8"><a class="text-brand-300 hover:text-brand-200" href="solutions.html#website">查看静态官网定制服务 →</a></p>
+    </div>
+  </section>
+
+  <section id="faq" class="dz-anchor-offset dz-hairline dz-section bg-ink-850/40">
+    <div class="dz-container">
+      <div class="dz-reveal max-w-3xl">
+        <span class="dz-eyebrow">常见问题</span>
+        <h2 class="dz-h2 mt-2">企业 AI 部署与建站常见问题 FAQ</h2>
+        <p class="dz-lead">以下问题来自客户在立项与实施阶段的真实提问，按“能不能做、要什么条件、怎么验收”三类整理。</p>
+      </div>
+      <div class="mt-8 grid gap-3">
+        <details class="dz-faq dz-reveal">
+          <summary>没有独立显卡的办公电脑可以部署本地大模型吗？</summary>
+          <div class="dz-faq-body">可以。16GB 内存的办公电脑可运行小参数量化模型，用于文书改写、公文润色与日常问答。若需要更长上下文或更高准确率，建议使用 24GB 以上内存的设备或 Mac M 系列，再考虑独显与工作站。</div>
+        </details>
+        <details class="dz-faq dz-reveal">
+          <summary>Mac M 系列跑大模型需要注意什么？</summary>
+          <div class="dz-faq-body">关键是统一内存容量：建议预留内存不低于量化模型文件体积的 1.5 倍，并控制上下文长度以避免内存压力。同时选择适配 Apple Silicon 的模型格式，才能启用 GPU 加速，否则速度会明显下降。</div>
+        </details>
+        <details class="dz-faq dz-reveal">
+          <summary>私有化部署后资料会被模型厂商用于训练吗？</summary>
+          <div class="dz-faq-body">不会。私有化部署的推理在企业内网或本地设备完成，文档与问答记录不经过第三方接口，也不参与任何外部模型训练。若需要接入外部模型能力，会单独列出数据流向并在实施前确认。</div>
+        </details>
+        <details class="dz-faq dz-reveal">
+          <summary>量化会不会明显降低模型效果？</summary>
+          <div class="dz-faq-body">在检索问答、文书改写、摘要等企业常见场景中，4 位量化与更高精度差异较小；复杂推理与长链计算上会有衰减。我们的做法是用客户真实问题准备测试样本，对照后再确定档位，而不是直接选最小体积。</div>
+        </details>
+        <details class="dz-faq dz-reveal">
+          <summary>MCP 接入需要我们改造现有系统吗？</summary>
+          <div class="dz-faq-body">通常不需要大改。我们通过 MCP Server 把已有接口、数据库查询与文件服务封装为工具，业务系统只需提供可用接口与账号权限，改动集中在鉴权方式与字段约定上。</div>
+        </details>
+        <details class="dz-faq dz-reveal">
+          <summary>企业私有知识库需要准备哪些资料？</summary>
+          <div class="dz-faq-body">制度文件、操作手册、工艺与售后记录、合同与模板、培训课件等都可以入库。建议先挑 1-2 类最常被查询的资料做小范围验证，确认检索质量后再扩展到全部资料，避免一次性整理成本过高。</div>
+        </details>
+        <details class="dz-faq dz-reveal">
+          <summary>知识库回答如何保证可核对？</summary>
+          <div class="dz-faq-body">检索链路保留命中片段与来源文件，回答附带原文引用与段落位置，员工可回到原文件核对。若问题超出已入库资料范围，系统会明确提示未找到依据，而不是给出无来源的回答。</div>
+        </details>
+        <details class="dz-faq dz-reveal">
+          <summary>多模型调度会带来额外成本吗？</summary>
+          <div class="dz-faq-body">调度层本身不额外收费，反而降低总体开销：模板化任务由轻量本地模型处理，复杂任务再交给更大参数模型或外部接口。同时设置降级策略，模型不可用时自动切换备选，保证业务连续。</div>
+        </details>
+        <details class="dz-faq dz-reveal">
+          <summary>AI 智能体可以连接企业微信或内部业务系统吗？</summary>
+          <div class="dz-faq-body">可以。通过 MCP 工具封装消息接口与业务查询接口后，智能体能在授权范围内推送通知、读取数据与填报记录。涉及写入的操作会设置人工确认节点，操作范围在实施阶段以白名单形式约定。</div>
+        </details>
+        <details class="dz-faq dz-reveal">
+          <summary>静态企业官网需要服务器和数据库吗？</summary>
+          <div class="dz-faq-body">不需要。纯静态站点由 HTML、CSS 与少量 JavaScript 构成，可直接托管在免费静态托管服务上，无需服务器与数据库，也不存在后台登录入口，攻击面极小。留言需求可由第三方静态表单服务承接。</div>
+        </details>
+        <details class="dz-faq dz-reveal">
+          <summary>新做的静态网站多久能被百度收录？</summary>
+          <div class="dz-faq-body">完成站点地图提交与基础 SEO 配置后，通常数日至数周开始收录，实际取决于域名历史、内容质量与更新频率。我们随站点交付 <code>sitemap.xml</code>、<code>robots.txt</code> 与搜索引擎提交指引，并可协助配置域名解析与 HTTPS。</div>
+        </details>
+        <details class="dz-faq dz-reveal">
+          <summary>项目交付后我们能否自行维护？</summary>
+          <div class="dz-faq-body">可以。交付包含部署文档、操作手册与培训材料，日常新增文档、修改提示词、调整工具配置均可由企业内部人员按文档完成。模型升级与新增功能扩展可按需继续由我们支持。</div>
+        </details>
+        <details class="dz-faq dz-reveal">
+          <summary>做一套本地大模型 + 知识库大概需要多少预算？</summary>
+          <div class="dz-faq-body">预算主要由三部分组成：实施工作量（文档整理与链路搭建）、硬件是否需新增、以及使用人数带来的性能要求。我们先用现有设备做小范围验证，再给出扩大范围的预算区间，避免一次性投入过大。</div>
+        </details>
+        <details class="dz-faq dz-reveal">
+          <summary>AI 智能体和普通聊天机器人有什么区别？</summary>
+          <div class="dz-faq-body">聊天机器人只输出文字；智能体具备可用工具与流程，能在授权范围内查询数据、执行操作并按多步骤完成任务，还可通过长期记忆保留项目背景与术语，减少重复交代。</div>
+        </details>
+      </div>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a class="dz-btn-primary" href="contact.html">有未覆盖的问题？联系我们</a>
+        <a class="dz-btn-ghost" href="solutions.html">查看解决方案</a>
+        <a class="dz-btn-ghost" href="cases.html">查看客户案例</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="dz-hairline bg-ink-950/70">
+  <div class="dz-container grid gap-9 py-12 md:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <div class="flex items-center gap-3">
+        <img src="assets/images/logo-mark.svg" width="32" height="32" alt="沈阳鼎资科技 页脚 Logo 标识">
+        <span class="text-[0.95rem] font-semibold text-mist-100">沈阳鼎资科技有限公司</span>
+      </div>
+      <p class="dz-muted mt-3">沈阳本地专业 AI 技术服务、私有大模型部署、企业智能化解决方案服务商。</p>
+    </div>
+    <nav aria-label="页脚站点导航">
+      <h2 class="text-sm font-semibold text-mist-100">快速导航</h2>
+      <ul class="mt-3 space-y-2 text-sm">
+        <li><a class="text-mist-300 hover:text-brand-300" href="index.html">首页</a></li>
+        <li><a class="text-mist-300 hover:text-brand-300" href="solutions.html">产品与解决方案</a></li>
+        <li><a class="text-mist-300 hover:text-brand-300" href="cases.html">客户案例</a></li>
+        <li><a class="text-mist-300 hover:text-brand-300" href="docs.html">技术文档与 FAQ</a></li>
+        <li><a class="text-mist-300 hover:text-brand-300" href="about.html">关于我们</a></li>
+        <li><a class="text-mist-300 hover:text-brand-300" href="contact.html">联系我们</a></li>
+      </ul>
+    </nav>
+    <div>
+      <h2 class="text-sm font-semibold text-mist-100">服务关键词</h2>
+      <p class="mt-3 flex flex-wrap gap-2">
+        <span class="dz-tag">沈阳 AI 部署</span>
+        <span class="dz-tag">沈阳私有大模型</span>
+        <span class="dz-tag">沈阳 AI 智能体</span>
+        <span class="dz-tag">企业私有知识库</span>
+        <span class="dz-tag">MCP 智能体</span>
+        <span class="dz-tag">本地大模型部署</span>
+        <span class="dz-tag">企业 AI 定制</span>
+        <span class="dz-tag">AI 模型调度</span>
+        <span class="dz-tag">沈阳科技建站</span>
+        <span class="dz-tag">静态官网定制</span>
+      </p>
+    </div>
+    <div>
+      <h2 class="text-sm font-semibold text-mist-100">联系方式</h2>
+      <ul class="mt-3 space-y-2 text-sm text-mist-300">
+        <li>商务邮箱：<a class="hover:text-brand-300" href="mailto:9000233@qq.com">9000233@qq.com</a></li>
+        <li>TEL：<a class="hover:text-brand-300" href="tel:15940105440">15940105440</a></li>
+        <li>服务区域：沈阳市（和平 / 沈河 / 铁西 / 皇姑 / 大东 / 浑南 / 于洪 / 沈北 / 苏家屯）及辽宁全省</li>
+      </ul>
+    </div>
+  </div>
+  <div class="dz-hairline">
+    <div class="dz-container flex flex-col gap-2 py-5 text-xs text-mist-600 sm:flex-row sm:items-center sm:justify-between">
+      <p>© <span id="year">2026</span> 沈阳鼎资科技有限公司 版权所有</p>
+      <p>商务邮箱 <a class="hover:text-brand-300" href="mailto:9000233@qq.com">9000233@qq.com</a> TEL：<a class="hover:text-brand-300" href="tel:15940105440">15940105440</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

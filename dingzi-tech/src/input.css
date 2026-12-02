@@ -1,0 +1,217 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ink-900 font-sans text-mist-200 antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-semibold text-mist-100;
+    letter-spacing: .01em;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+
+  ::selection {
+    @apply bg-brand-500/35 text-mist-100;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-400 ring-offset-2 ring-offset-ink-900;
+  }
+
+  img {
+    @apply bg-ink-850;
+  }
+}
+
+@layer components {
+  .dz-container {
+    @apply mx-auto w-full max-w-site px-5 sm:px-8;
+  }
+
+  .dz-section {
+    @apply py-16 sm:py-20;
+  }
+
+  .dz-eyebrow {
+    @apply mb-3 inline-flex items-center gap-2 rounded-full border border-ink-600/70 bg-ink-800/70 px-3 py-1 text-xs font-medium tracking-wide text-brand-300;
+  }
+
+  .dz-h1 {
+    @apply text-3xl leading-tight text-mist-100 sm:text-4xl lg:text-[2.75rem] lg:leading-[1.2];
+  }
+
+  .dz-h2 {
+    @apply text-2xl leading-snug text-mist-100 sm:text-[1.75rem];
+  }
+
+  .dz-h3 {
+    @apply text-base font-semibold text-mist-100 sm:text-lg;
+  }
+
+  .dz-lead {
+    @apply mt-4 max-w-2xl text-[0.975rem] leading-relaxed text-mist-300 sm:text-base;
+  }
+
+  .dz-muted {
+    @apply text-sm leading-relaxed text-mist-500;
+  }
+
+  .dz-card {
+    @apply rounded-xl2 border border-ink-600/60 bg-ink-800/70 p-6 shadow-card transition duration-300 hover:border-brand-500/40 hover:bg-ink-800;
+  }
+
+  .dz-card-link {
+    @apply block hover:-translate-y-0.5;
+  }
+
+  .dz-grid {
+    @apply grid gap-5 sm:grid-cols-2 lg:grid-cols-3;
+  }
+
+  .dz-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold;
+  }
+
+  .dz-btn-primary {
+    @apply dz-btn bg-brand-500 text-white shadow-glow hover:bg-brand-400;
+  }
+
+  .dz-btn-ghost {
+    @apply dz-btn border border-ink-600 bg-ink-800/60 text-mist-200 hover:border-brand-500/50 hover:text-mist-100;
+  }
+
+  .dz-tag {
+    @apply inline-flex items-center rounded-md border border-ink-600/70 bg-ink-850 px-2.5 py-1 text-xs text-mist-500;
+  }
+
+  .dz-input {
+    @apply rounded-lg border border-ink-600 bg-ink-850 px-3.5 py-2.5 text-sm text-mist-100 placeholder:text-mist-600;
+  }
+
+  .dz-input:focus {
+    @apply border-brand-400/70 ring-2 ring-brand-400/35;
+  }
+
+  .dz-icon {
+    @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-brand-500/25 bg-brand-500/10 text-brand-300;
+  }
+
+  .dz-list {
+    @apply mt-4 space-y-2 text-sm leading-relaxed text-mist-300;
+  }
+
+  .dz-list li {
+    @apply relative pl-5;
+  }
+
+  .dz-list li::before {
+    content: '';
+    @apply absolute left-0 top-[0.6rem] h-1.5 w-1.5 rounded-full bg-brand-400;
+  }
+
+  .dz-table-wrap {
+    @apply overflow-x-auto rounded-xl border border-ink-600/60 bg-ink-800/60;
+  }
+
+  .dz-table {
+    @apply w-full min-w-[36rem] border-collapse text-left text-sm;
+  }
+
+  .dz-table th {
+    @apply border-b border-ink-600/70 bg-ink-850/80 px-4 py-3 font-semibold text-mist-200;
+  }
+
+  .dz-table td {
+    @apply border-b border-ink-700/60 px-4 py-3 align-top text-mist-300;
+  }
+
+  .dz-navlink {
+    @apply rounded-md px-3 py-2 text-sm text-mist-300 hover:bg-ink-800 hover:text-mist-100;
+  }
+
+  .dz-navlink[aria-current='page'] {
+    @apply bg-ink-800 text-mist-100;
+  }
+
+  .dz-faq {
+    @apply rounded-xl border border-ink-600/60 bg-ink-800/60 px-5 py-4 transition hover:border-brand-500/35;
+  }
+
+  .dz-faq > summary {
+    @apply cursor-pointer list-none text-[0.95rem] font-semibold text-mist-100 sm:text-base;
+  }
+
+  .dz-faq > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .dz-faq > summary::after {
+    content: '+';
+    @apply float-right font-mono text-brand-400;
+  }
+
+  .dz-faq[open] > summary::after {
+    content: '\2212';
+  }
+
+  .dz-faq-body {
+    @apply mt-3 text-sm leading-relaxed text-mist-300;
+  }
+
+  .dz-anchor-offset {
+    scroll-margin-top: 6.5rem;
+  }
+}
+
+@layer utilities {
+  .dz-reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .5s ease, transform .5s ease;
+  }
+
+  .dz-reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .dz-hairline {
+    @apply border-t border-ink-600/50;
+  }
+
+  .dz-skip {
+    @apply absolute left-4 top-4 z-50 -translate-y-20 rounded-md bg-brand-500 px-4 py-2 text-sm font-semibold text-white;
+  }
+
+  .dz-skip:focus {
+    @apply translate-y-0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .dz-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

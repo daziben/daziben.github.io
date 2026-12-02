@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="沈阳鼎资科技 AI 交付流程与技术服务团队">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E1728"/><stop offset="1" stop-color="#101A2C"/></linearGradient>
+<radialGradient id="glow" cx="0.28" cy="0.28" r="0.7"><stop offset="0" stop-color="#3B79E0" stop-opacity=".38"/><stop offset="1" stop-color="#3B79E0" stop-opacity="0"/></radialGradient>
+<linearGradient id="stroke" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5B94F5"/><stop offset="1" stop-color="#8FB6FF" stop-opacity=".35"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1E2C47" stroke-width="1"/></pattern>
+</defs>
+<rect width="800" height="500" fill="url(#bg)"/>
+<rect width="800" height="500" fill="url(#grid)" opacity=".55"/>
+<rect width="800" height="500" fill="url(#glow)"/>
+<rect x="80" y="140" width="200" height="220" rx="14" fill="none" fill-opacity=".10" stroke="#5B94F5" stroke-width="2" opacity="1"/><rect x="300" y="140" width="200" height="220" rx="14" fill="none" fill-opacity=".10" stroke="#5B94F5" stroke-width="2" opacity="0.8"/><rect x="520" y="140" width="200" height="220" rx="14" fill="none" fill-opacity=".10" stroke="#5B94F5" stroke-width="2" opacity="0.6"/><circle cx="180" cy="180" r="4" fill="#8FB6FF"/><circle cx="180" cy="210" r="4" fill="#8FB6FF"/><circle cx="180" cy="240" r="4" fill="#8FB6FF"/><circle cx="400" cy="180" r="4" fill="#8FB6FF"/><circle cx="400" cy="210" r="4" fill="#8FB6FF"/><circle cx="400" cy="240" r="4" fill="#8FB6FF"/><rect x="110" y="280" width="140" height="14" rx="4" fill="#5B94F5" opacity="0.4"/><rect x="330" y="280" width="140" height="14" rx="4" fill="#5B94F5" opacity="0.35"/><rect x="550" y="280" width="140" height="14" rx="4" fill="#5B94F5" opacity="0.3"/><rect x="110" y="306" width="96" height="14" rx="4" fill="#5B94F5" opacity="0.3"/><rect x="330" y="306" width="120" height="14" rx="4" fill="#5B94F5" opacity="0.25"/><rect x="550" y="306" width="80" height="14" rx="4" fill="#5B94F5" opacity="0.22"/><text x="120" y="172" font-family="Menlo,monospace" font-size="13" fill="#AEBBCF">01 CONSULT</text><text x="340" y="172" font-family="Menlo,monospace" font-size="13" fill="#AEBBCF">02 DELIVER</text><text x="560" y="172" font-family="Menlo,monospace" font-size="13" fill="#AEBBCF">03 OPERATE</text><rect x="10" y="10" width="780" height="480" rx="14" fill="none" stroke="#24334F" stroke-width="1.5"/>
+<text x="34" y="470" font-family="Menlo,monospace" font-size="15" fill="#6C7A91" letter-spacing="2">DELIVERY PROCESS</text>
+</svg>

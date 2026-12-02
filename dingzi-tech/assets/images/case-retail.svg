@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="沈阳零售连锁门店 AI 智能体导购与运营问答案例">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E1728"/><stop offset="1" stop-color="#101A2C"/></linearGradient>
+<radialGradient id="glow" cx="0.28" cy="0.28" r="0.7"><stop offset="0" stop-color="#3B79E0" stop-opacity=".38"/><stop offset="1" stop-color="#3B79E0" stop-opacity="0"/></radialGradient>
+<linearGradient id="stroke" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5B94F5"/><stop offset="1" stop-color="#8FB6FF" stop-opacity=".35"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1E2C47" stroke-width="1"/></pattern>
+</defs>
+<rect width="800" height="500" fill="url(#bg)"/>
+<rect width="800" height="500" fill="url(#grid)" opacity=".55"/>
+<rect width="800" height="500" fill="url(#glow)"/>
+<rect x="80" y="110" width="640" height="280" rx="14" fill="none" fill-opacity=".10" stroke="#5B94F5" stroke-width="2" opacity="1"/><path d="M80 170L720 170" fill="none" stroke="url(#stroke)" stroke-width="1.5" stroke-linecap="round" opacity=".9"/><rect x="110" y="130" width="130" height="22" rx="6" fill="#5B94F5" opacity="0.8"/><rect x="420" y="130" width="260" height="22" rx="6" fill="#24334F" opacity="1"/><path d="M110 340L190 340" fill="none" stroke="url(#stroke)" stroke-width="2" stroke-linecap="round" opacity=".9"/><path d="M110 290L190 290" fill="none" stroke="url(#stroke)" stroke-width="2" stroke-linecap="round" opacity=".9"/><path d="M120 330L200 280L280 300L360 240L440 258L520 208L600 226L680 188" fill="none" stroke="url(#stroke)" stroke-width="3"/><circle cx="200" cy="280" r="5" fill="#8FB6FF"/><circle cx="360" cy="240" r="5" fill="#8FB6FF"/><circle cx="520" cy="208" r="5" fill="#8FB6FF"/><circle cx="680" cy="188" r="5" fill="#8FB6FF"/><rect x="120" y="200" width="40" height="130" rx="4" fill="#24334F" opacity="1"/><rect x="172" y="236" width="40" height="94" rx="4" fill="#24334F" opacity="1"/><rect x="620" y="300" width="84" height="30" rx="4" fill="#5B94F5" opacity="0.35"/><rect x="620" y="336" width="60" height="30" rx="4" fill="#5B94F5" opacity="0.28"/><path d="M110 340L690 340" fill="none" stroke="url(#stroke)" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 6" opacity=".9"/><rect x="10" y="10" width="780" height="480" rx="14" fill="none" stroke="#24334F" stroke-width="1.5"/>
+<text x="34" y="470" font-family="Menlo,monospace" font-size="15" fill="#6C7A91" letter-spacing="2">CASE · RETAIL</text>
+</svg>

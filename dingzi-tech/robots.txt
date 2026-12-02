@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# 沈阳鼎资科技有限公司 - 搜索引擎抓取规则
+# 如需屏蔽临时目录，取消下一行注释：
+# Disallow: /tmp/
+
+Sitemap: https://www.dingzikeji.com/sitemap.xml

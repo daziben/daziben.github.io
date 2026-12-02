@@ -1,0 +1,15 @@
+{
+  "name": "dingzi-tech-website",
+  "private": true,
+  "version": "1.0.0",
+  "description": "沈阳鼎资科技有限公司官网 - 纯静态 HTML5 + Tailwind CSS + 原生 JavaScript",
+  "scripts": {
+    "build": "tailwindcss -i src/input.css -o assets/css/tailwind.css --minify",
+    "dev": "tailwindcss -i src/input.css -o assets/css/tailwind.css --watch",
+    "serve": "python3 -m http.server 8888",
+    "check": "python3 tools/check.py"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" role="img" aria-label="沈阳医疗健康机构内网大模型部署与质控问答案例">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E1728"/><stop offset="1" stop-color="#101A2C"/></linearGradient>
+<radialGradient id="glow" cx="0.28" cy="0.28" r="0.7"><stop offset="0" stop-color="#3B79E0" stop-opacity=".38"/><stop offset="1" stop-color="#3B79E0" stop-opacity="0"/></radialGradient>
+<linearGradient id="stroke" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5B94F5"/><stop offset="1" stop-color="#8FB6FF" stop-opacity=".35"/></linearGradient>
+<pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1E2C47" stroke-width="1"/></pattern>
+</defs>
+<rect width="800" height="500" fill="url(#bg)"/>
+<rect width="800" height="500" fill="url(#grid)" opacity=".55"/>
+<rect width="800" height="500" fill="url(#glow)"/>
+<rect x="90" y="110" width="620" height="280" rx="14" fill="none" fill-opacity=".10" stroke="#5B94F5" stroke-width="2" opacity="1"/><circle cx="400" cy="250" r="92" fill="none" stroke="#24334F" stroke-width="26"/><path d="M400 158a92 92 0 0 1 79 138" fill="none" stroke="#5B94F5" stroke-width="26"/><path d="M479 296a92 92 0 0 1 -119 42" fill="none" stroke="#8FB6FF" stroke-width="26" opacity=".65"/><text x="374" y="258" font-family="Menlo,monospace" font-size="20" fill="#E8EEF7">76%</text><rect x="120" y="150" width="90" height="16" rx="6" fill="#5B94F5" opacity="0.4"/><rect x="120" y="180" width="60" height="12" rx="6" fill="#5B94F5" opacity="0.28"/><rect x="590" y="330" width="90" height="16" rx="6" fill="#5B94F5" opacity="0.4"/><rect x="620" y="360" width="60" height="12" rx="6" fill="#5B94F5" opacity="0.28"/><rect x="10" y="10" width="780" height="480" rx="14" fill="none" stroke="#24334F" stroke-width="1.5"/>
+<text x="34" y="470" font-family="Menlo,monospace" font-size="15" fill="#6C7A91" letter-spacing="2">CASE · MEDICAL</text>
+</svg>
